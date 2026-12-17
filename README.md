@@ -12,6 +12,6 @@ The master is `CIKR_vNN.mm` in Project 0's `CIKR Mindmap/` folder, which stays a
 
 ## Record
 
-Version 26, 17 December 2026, deposited on Zenodo (DOI pending until the deposit is published). The map names instruments and carries no version tokens; the current versions are held in the corpus's registers.
+Version 26, 17 December 2026, deposited on Zenodo: version DOI 10.5281/zenodo.25333063, concept DOI 10.5281/zenodo.25333061 (cite the concept DOI; it always opens the newest version). The map names instruments and carries no version tokens; the current versions are held in the corpus's registers.
 
 Text and map are licensed CC BY 4.0.
