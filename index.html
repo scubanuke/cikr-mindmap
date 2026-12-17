@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The CIKR mind map</title>
+<meta name="claude:search" content="An interactive guide to a mind map of the sixteen U.S. critical infrastructure sectors and the design basis work built on them. Readers see the sectors grouped by family, learn what each kind of branch holds, and expand or search the full tree of nearly three thousand nodes. It resembles an outline explorer or a navigable mind map.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#111,#f2efea);--mute:light-dark(#4a4744,#b9b3ab);--rule:light-dark(#c9c4bc,#3a3632);--acc:light-dark(#c8371e,#ff6a4d);
+--life:light-dark(#1f5fbf,#6ea8ff);--ind:light-dark(#b85500,#ffa24d);--pub:light-dark(#11804a,#4fd58f);--nuc:light-dark(#7b2fbf,#c79bff);--cross:light-dark(#111,#f2efea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0}h1{font-size:clamp(34px,6vw,52px);font-weight:700}h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:14px}
+p{max-width:70ch}a{color:var(--acc)}
+button,input{font:inherit;color:inherit}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{padding:40px 0;border-top:1px solid var(--rule)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding:44px 0 26px}.lede{font-size:18px;margin:14px 0 0}.stamp{color:var(--mute);font-size:14px;margin-top:10px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:26px}
+.fam{background:var(--panel);border-top:6px solid var(--c);padding:14px 16px 16px}
+.fam h3{font-size:18px;color:var(--c)}.fam .own{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--c);background:transparent;padding:8px 12px;min-height:44px;cursor:pointer;font-weight:500;font-size:15px;text-align:left}
+.chip:hover{background:var(--c);color:var(--panel)}
+.chip small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.chip:hover small{color:inherit}
+</style>
+<header class="w">
+<h1>Many voices on AI governance. One map of what has to be protected.</h1>
+<p class="lede">If you work anywhere near critical infrastructure, you are hearing a great many voices on how AI should be governed: regulators, vendors, standards committees, think tanks, the AI companies themselves. Most of them start from the AI. This map starts from the infrastructure. It lays out the sixteen critical infrastructure sectors as the National Infrastructure Protection Plan describes them, and on each one it grows the design basis: what the sector is for, what it must survive, and where a generative AI may only propose while a qualified human decides. Around the sectors sit the branches every sector inherits. I keep it as the single picture of my whole body of work, and I am sharing it so you can find your own place in it.</p>
+<p class="stamp">Map version 26, 17 December 2026 · 2,908 nodes · Timothy E. Roxey, Eclectic Technologies</p>
+<div class="board" id="board"></div>
+</header>
+
+<style>
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:700;width:30%}
+.k{color:var(--acc);font-weight:700}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}}
+</style>
+<style>
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel)}
+.cmp div{padding:12px 14px;border-bottom:1px solid var(--rule)}
+.cmp .h{font-size:14px;color:var(--mute);border-bottom:2px solid var(--ink)}
+.cmp .r{font-weight:700;color:var(--acc)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:8px}
+.idea{background:var(--panel);padding:16px 18px;border-top:6px solid var(--ink)}
+.idea h3{font-size:20px;margin-bottom:8px}.idea p{margin:0}
+</style>
+<section><div class="w">
+<h2>A different first question</h2>
+<p>The voices you are hearing mostly argue about the model: how capable it is, who built it, whether the company tested it. Those questions matter, but none of them tells a plant operator what an AI may do to the plant. This map asks about the action and its consequence first.</p>
+<div class="cmp" role="table">
+<div class="h" role="columnheader">Most of the conversation asks</div><div class="h" role="columnheader">This map asks</div>
+<div>How capable is the model?</div><div class="r">What would this one action cause if it were wrong?</div>
+<div>Who built it, and how big is the company?</div><div class="r">What is this sector for, and what must it survive?</div>
+<div>Did the developer promise to behave?</div><div class="r">Can the system physically carry out the action without a qualified human saying yes?</div>
+<div>Is AI allowed in this kind of system?</div><div class="r">Which actions sit above the line, assessed one action at a time?</div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>Three ideas hold the whole map together</h2>
+<p>Every branch below leans on the same three ideas. Each is defined once, in the <a href="https://doi.org/10.5281/zenodo.22181028">Foundational Definitions</a>, and every sector inherits it rather than writing its own version.</p>
+<div class="ideas">
+<div class="idea"><h3>The Bright Line</h3><p>A boundary drawn on the consequence of each individual action, not on the technology or how it is marketed. Above the line, a generative AI may propose but may not act on its own.</p></div>
+<div class="idea"><h3>The Command Broker</h3><p>A qualified human authorizes every action above the line, and the control system is built so that it cannot carry out such an action from the AI without that authorization. The enforcement is in the architecture, not in a policy someone can bend.</p></div>
+<div class="idea"><h3>Local Sovereignty</h3><p>The protection that remains when everything above it fails: it acts on physical law, sits with the equipment it protects, and needs permission from no system an adversary could reach. It does not decide where the line falls.</p></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>Every sector branch has the same seven limbs</h2>
+<p>Open any sector and you find the same structure, so two sectors can be read side by side. The first six describe the sector as it exists today. The seventh, <span class="k">DBA Design Basis</span>, is where my own work attaches.</p>
+<table class="stack"><thead><tr><th>Limb</th><th>What it holds</th></tr></thead><tbody id="limbs"></tbody></table>
+</div></section>
+
+<section><div class="w">
+<h2>The cross-cutting branches every sector inherits</h2>
+<p>Below the sixteen sectors sit six branches that belong to no single sector. Each names the project that owns it, so a reader knows where the authoritative version lives. The map carries names; the versions are held in the registers.</p>
+<table class="stack"><thead><tr><th>Branch</th><th>Why it is there</th></tr></thead><tbody id="cross"></tbody></table>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar input{flex:1 1 260px;padding:10px 12px;font-size:16px;border:2px solid var(--ink);background:var(--panel);min-height:44px}
+.bar button{border:2px solid var(--ink);background:var(--panel);padding:8px 14px;min-height:44px;cursor:pointer}
+.bar button:hover{background:var(--ink);color:var(--panel)}
+#hits{color:var(--mute);font-size:14px}
+#tree{background:var(--panel);padding:10px 6px 16px;min-height:200px}
+#tree ul{list-style:none;margin:0;padding-left:20px;border-left:1px solid var(--rule)}
+#tree>ul{border:0;padding-left:4px}
+#tree li{margin:2px 0}
+.row{display:flex;gap:6px;align-items:flex-start;padding:3px 4px}
+.tg{flex:none;width:28px;height:28px;border:0;background:none;cursor:pointer;font-size:14px;color:var(--mute);border-radius:4px}
+.tg:hover{background:var(--rule)}.sp{flex:none;width:28px}
+.tx{padding-top:3px;overflow-wrap:anywhere}
+.top>.row .tx{font-weight:700;border-left:5px solid var(--c);padding-left:8px}
+mark{background:var(--acc);color:#fff;padding:0 2px}
+.hidden{display:none}
+</style>
+<section id="explore"><div class="w">
+<h2>Explore the full map</h2>
+<p>Click a sector above, or open any branch below. Search finds a word anywhere in the tree and opens the path to every match.</p>
+<div class="bar"><input id="q" type="search" placeholder="Search the map, e.g. Command Broker, dialysis, black start" aria-label="Search the map"><button id="ex">Expand all</button><button id="co">Collapse all</button><span id="hits"></span></div>
+<div id="tree"><p style="padding:10px">Loading the map…</p></div>
+</div></section>
+
+<style>footer{padding:30px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--rule)}</style>
+<footer><div class="w">
+<p>The sector branches follow the sixteen sectors of the National Infrastructure Protection Plan. Names in the map point to instruments of the Design Basis for AI Governance in Critical Infrastructure corpus; their current versions are held in its registers, not here. Worked public examples are at <a href="https://scubanuke.github.io/cikr-design-basis/">the CIKR Design Basis Examples site</a>. Questions go to me by private message at <a href="https://timroxey.substack.com">timroxey.substack.com</a>.</p>
+<p>The map itself is a FreeMind file and can be downloaded here: <a href="CIKR_Mind_Map_v26_public.mm">CIKR_Mind_Map_v26_public.mm</a>. Cite as: Roxey, T. E. (2026). <i>The CIKR Mind Map</i>, version 26. Eclectic Technologies. <span id="doi">DOI pending</span>. Text and map licensed CC BY 4.0.</p>
+</div></footer>
+
+<script>
+{
+const FAM={life:['Lifelines','Projects 8 and 9',['Water and Wastewater Systems Sector','Communications Sector','Transportation Systems Sector','Energy Sector']],
+ind:['Industry and Economy','Project 9a',['Chemical Sector','Critical Manufacturing Sector','Food and Agriculture Sector','Financial Services Sector','Information Technology Sector','Dams Sector']],
+pub:['Public Safety and Government','Project 9b',['Government Facilities Sector','Emergency Services Sector','Healthcare and Public Health Sector','Commercial Facilities Sector','Defense Industrial Base Sector']],
+nuc:['Nuclear','Project 6',['Nuclear Reactors, Materials & Waste Sector']]};
+const LIMBS=[['Core Infrastructure','The physical assets and facilities that make up the sector: plants, networks, terminals, depots.'],
+['Services','What the sector delivers to the public and to the other sectors.'],
+['Dependencies','What the sector needs from other sectors to keep running, which is where cascades begin.'],
+['Control Systems','The automation that runs the sector. This is where the Bright Line falls and where a Command Broker stands between an AI proposal and the plant.'],
+['Regulatory Framework','The agencies, rules and standards that already govern the sector.'],
+['Operational Characteristics','How the sector behaves in practice: tempo, scale, recovery time, and the features that make it hard to defend.'],
+['DBA Design Basis','The design basis work: the sector framework and its one-sentence purpose, the facility classes, how coordination authority is held, the shape of the sector\u2019s worst consequences, its use cases, and which project owns it.']];
+const CROSS=[['Risk Framework','The shared vocabulary of vulnerabilities, threats and consequences, now beginning to join threat to consequence, including the adversary read as a team.','Risk Framework'],
+['Governing Stack \u2014 Foundational Definitions','The definitions every sector inherits: the Bright Line, the Command Broker, Local Sovereignty and their family, with the published editions. Owned by Project 0.','Governing Stack'],
+['AI Governance Instruments','The frameworks that apply those definitions: the Tiered Assessment Framework, the standards work, the Command Broker family and the vendor companion. Projects 2 and 8.','AI Governance'],
+['Reference Events and the CIKR Design Basis Examples','Real events read backward through the design basis, and the public editions that publish them. Projects 11 and 0.','Reference Events'],
+['Design Basis Advisor','The question-answering companion that reads across the whole corpus, with its disclosure gate. Project 10.','Design Basis Advisor'],
+['Regime Crosswalk','The comprehensive document that carries the model into the standards and regulatory regimes (IEEE, ISA/IEC, NERC, NRC and others). Project 2.','Regime Crosswalk']];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short=s=>s.replace(/ Sector$/,'').replace(' Systems','').replace(', Materials & Waste',', Materials and Waste');
+const famOf={};for(const k in FAM)for(const s of FAM[k][2])famOf[s]=k;
+document.getElementById('board').innerHTML=Object.entries(FAM).map(([k,[n,o,ss]])=>`<div class="fam" style="--c:var(--${k})"><h3>${n}</h3><div class="own">${o}</div><div class="chips">${ss.map(s=>`<button class="chip" data-go="${esc(s)}">${esc(short(s))}</button>`).join('')}</div></div>`).join('')+
+`<div class="fam" style="--c:var(--acc)"><h3>Cross-cutting</h3><div class="own">Inherited by every sector</div><div class="chips">${CROSS.map(c=>`<button class="chip" data-go="${esc(c[2])}">${esc(c[0].split(' \u2014')[0])}</button>`).join('')}</div></div>`;
+document.getElementById('limbs').innerHTML=LIMBS.map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join('');
+document.getElementById('cross').innerHTML=CROSS.map(l=>`<tr><td><button class="chip" style="--c:var(--acc);border:0;padding:0;min-height:0;font-weight:700;color:var(--acc)" data-go="${esc(l[2])}">${l[0]}</button></td><td>${l[1]}</td></tr>`).join('');
+
+let root,nodes=[];
+const tree=document.getElementById('tree');
+function build(d,depth,top){
+  const li=document.createElement('li');if(top){li.className='top';const k=famOf[d.t];li.style.setProperty('--c',`var(--${k||'acc'})`)}
+  const row=document.createElement('div');row.className='row';
+  const kids=d.c||[];
+  if(kids.length){const b=document.createElement('button');b.className='tg';b.setAttribute('aria-expanded','false');b.textContent='\u25B8';b.title=kids.length+' branches';row.append(b)}
+  else{const s=document.createElement('span');s.className='sp';row.append(s)}
+  const t=document.createElement('span');t.className='tx';t.textContent=d.t;row.append(t);li.append(row);
+  const n={d,li,t,kids:[],ul:null,par:null};nodes.push(n);
+  if(kids.length){const ul=document.createElement('ul');ul.className='hidden';n.ul=ul;for(const c of kids){const cn=build(c,depth+1,false);cn.par=n;n.kids.push(cn);ul.append(cn.li)}li.append(ul);
+    row.querySelector('.tg').onclick=()=>toggle(n)}
+  n.li._n=n;return n;
+}
+function setOpen(n,o){if(!n.ul)return;n.ul.classList.toggle('hidden',!o);const b=n.li.querySelector(':scope>.row>.tg');b.textContent=o?'\u25BE':'\u25B8';b.setAttribute('aria-expanded',o)}
+function toggle(n){setOpen(n,n.ul.classList.contains('hidden'))}
+function openPath(n){for(let p=n.par;p;p=p.par)setOpen(p,true)}
+fetch('tree.json').then(r=>r.json()).then(j=>{
+  root=j;tree.textContent='';const ul=document.createElement('ul');
+  const tops=j.c.map(c=>build(c,0,true));tops.forEach(t=>ul.append(t.li));tree.append(ul);window._tops=tops;
+}).catch(()=>{tree.textContent='The map data could not be loaded.'});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||!window._tops)return;
+  const n=_tops.find(t=>t.d.t.startsWith(g.dataset.go));if(!n)return;
+  _tops.forEach(t=>setOpen(t,false));setOpen(n,true);n.li.scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('ex').onclick=()=>nodes.forEach(n=>setOpen(n,true));
+document.getElementById('co').onclick=()=>nodes.forEach(n=>setOpen(n,false));
+let tm;const q=document.getElementById('q'),hits=document.getElementById('hits');
+q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(search,200)});
+function search(){const s=q.value.trim().toLowerCase();
+  nodes.forEach(n=>{n.t.textContent=n.d.t});
+  if(s.length<2){hits.textContent='';return}
+  nodes.forEach(n=>setOpen(n,false));let c=0;
+  for(const n of nodes){const i=n.d.t.toLowerCase().indexOf(s);if(i<0)continue;c++;openPath(n);
+    const t=n.d.t;n.t.innerHTML=esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+s.length))+'</mark>'+esc(t.slice(i+s.length))}
+  hits.textContent=c?c+' matches':'No matches';
+  const f=tree.querySelector('mark');if(f)f.scrollIntoView({block:'center'})}
+}
+</script>
+</body></html>
